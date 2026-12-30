@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F3F5"><title>数字孪生细胞 · NADH 穿梭</title>
+<link rel="icon" href="cell.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<img hidden id="molecularAtlas" alt="" src="molecules.webp">
+<img hidden id="motorAtlas" alt="" src="motor.webp">
+<img hidden id="toolkitAtlas" alt="" src="toolkit.webp">
+<header>
+  <button id="home" title="回到动物细胞" class="brand"><img src="cell.svg" alt=""><strong>数字孪生细胞</strong></button>
+  <div class="crumb">NADH 穿梭</div>
+  <span class="spacer"></span>
+  <span id="offline" class="status" role="status">本地运行</span>
+  <button id="role"></button>
+  <button id="log" title="实验记录" aria-label="实验记录"></button>
+  <button id="help" title="操作与模型说明" aria-label="操作与模型说明"></button>
+  <button id="full" title="全屏" aria-label="全屏"></button>
+</header>
+<div id="topHint" title="移至顶部展开导航栏" aria-hidden="true"><i></i></div>
+<main id="entry">
+  <div id="picture">
+    <img src="cell.webp" alt="动物细胞剖面，右下方是发光的橙色线粒体">
+    <button id="hotspot" aria-label="进入线粒体"><i></i></button>
+    <svg class="leader" viewBox="0 0 1600 900"><path d="M 845 533 L 1000 477 H 1090"/><circle cx="845" cy="533" r="8"/></svg>
+  </div>
+  <section class="intro">
+    <div class="kicker"><i></i> 动物细胞 <span>/</span> 线粒体</div>
+    <h1>NADH 穿梭</h1>
+    <p>胞质 NADH 的还原当量<br>如何进入呼吸链？</p>
+    <button id="enter" class="primary">进入线粒体 <span>→</span></button>
+    <button id="cards" class="subtle"></button>
+  </section>
+  <div class="footnote">生物化学　 /　 机制模拟 · 课堂版</div>
+</main>
+<main id="lab" hidden>
+  <div class="labbar">
+    <button id="back">‹ 全细胞</button>
+    <div class="seg"><button id="design">IF 设计</button><button id="observe">WHY 观察</button></div>
+    <span id="stageLabel"></span>
+    <span class="spacer"></span>
+    <button id="tutorial">线索卡</button>
+    <button id="compare" hidden>上轮对照</button>
+    <button id="labels" hidden>局部读数</button>
+    <button id="more">＋ 获取更多功能蛋白</button>
+  </div>
+  <div id="layout">
+    <aside id="left"></aside>
+    <section id="center">
+      <div id="legendBar" aria-label="动态粒子图例" role="list"></div>
+      <button id="chain" aria-label="放大呼吸链" aria-controls="atpDetail">呼吸链</button>
+      <button id="zoom" aria-label="放大或还原局部"></button>
+      <div id="upper" class="strip" hidden></div>
+      <div id="viewport">
+        <div id="zones"><span>胞质</span><span>外膜</span><span>膜间隙</span><span>内膜</span><span>基质</span></div>
+        <div id="field">
+          <div id="scroll"><div id="world">
+            <canvas id="bilayers"></canvas><canvas id="membrane"></canvas><canvas id="dots"></canvas><div id="sites"></div>
+          </div></div>
+          <div class="pathway" id="glycol" title="糖酵解流量，越亮越强">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4c5 0 3-7 8-7h4m-12 7c5 0 3 7 8 7h4m-3-17 3 3-3 3m0 8 3 3-3 3"/></svg>糖酵解
+          </div>
+          <div class="pathway" id="ldh" title="乳酸发酵支路，越亮越强">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6c6 0 0 12 8 12h4m-4-4 4 4-4 4"/></svg>无氧呼吸
+          </div>
+          <div class="pathway" id="tca" title="TCA 循环的合并脱氢速率，越亮越强">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.5 8.5 0 0 0-15-3m15-3v6h-6M4 14a8.5 8.5 0 0 0 15 3M4 20v-6h6"/></svg>TCA
+          </div>
+        </div>
+        <div id="atpDetail" hidden>
+          <canvas id="section" role="img" aria-label="ATP 合酶剖面，H⁺ 经 F₀ 回流，c 环带动 F₁ 中的 γ 轴旋转"></canvas>
+          <button id="closeDetail">返回内膜</button>
+        </div>
+      </div>
+      <div id="lower" class="strip" hidden></div>
+      <div id="inspector" hidden></div>
+    </section>
+    <aside id="right"></aside>
+  </div>
+  <div id="tray" hidden></div>
+  <footer>
+    <button class="primary" id="run"></button>
+    <div class="times"><b id="timer"></b><small>累计运行</small></div>
+    <div class="runInfo"><strong id="runState" role="status"></strong><span id="modelTime"></span></div>
+    <button id="mode"></button>
+    <button id="reset">↺ 恢复初始</button>
+  </footer>
+</main>
+<dialog id="modal"><div class="modalhead"><h2></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="model.js"></script><script src="proteins.js"></script><script src="layers.js"></script><script src="scene.js"></script><script src="qr.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以问为酶，以智为媒 · 生物化学教学协同专家</title>
+<meta name="description" content="从学生对 NADH 穿梭的追问出发，复盘课堂调整、操作虚拟细胞，体验代谢法庭。">
+<link rel="icon" href="expert.png"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top">
+<nav class="wrap"><a href="./index.html" class="brand"><img src="expert.png" alt="" width="38" height="38">生物化学<span>教学协同专家</span></a>
+<a href="#evidence">教学证据</a><button id="get" class="get">获取专家指令 <span>↗</span></button></nav>
+<section class="hero wrap">
+<div class="picture"></div>
+<div class="heroText">
+<div class="over"><i></i> 来自课堂的一次追问</div>
+<h1>以问为酶<span>，</span>以智为媒</h1>
+<p>“为什么不直接设计一个 NADH 跨膜蛋白？”</p>
+<p class="sub">带着学生的设想进入线粒体，看看改变运输方式会怎样影响细胞。</p>
+<div class="actions"><a class="primary" href="cell/index.html" target="_blank" rel="noopener">进入虚拟细胞 <span>↗</span></a><a class="subLink" href="#journey">看这堂课如何展开 <span>↓</span></a></div>
+</div>
+</section>
+</header>
+<main class="wrap">
+<section id="journey">
+<div class="tabs" aria-label="教学体验">
+<button data-mode="0" aria-pressed="true"><b>01</b>以问识学<span>课堂复盘</span></button>
+<button data-mode="1" aria-pressed="false"><b>02</b>以理析境<span>机制推演</span></button>
+<button data-mode="2" aria-pressed="false"><b>03</b>以辩求真<span>代谢法庭</span></button>
+</div>
+<div id="workspace">
+<div class="panel" id="review">
+<section class="left"><div class="kicker">12 月 7 日　·　课后提问</div><h2>学生在追问什么？</h2>
+<p>73 位学生提出 212 个有效问题。点选主题，查看教师如何取舍。</p>
+<div id="topics"></div><small>按主题统计去重人数，同一人可关注多个主题。</small>
+</section>
+<section class="right"><div class="kicker">12 月 9 日　·　课堂实录摘要</div><div id="decision" aria-live="polite"></div></section>
+</div>
+<div class="panel" id="trial" hidden>
+<section class="left"><div class="kicker">模拟探究　·　NADH 穿梭</div>
+<h2>直接运进线粒体，可行吗？</h2>
+<p>在模型中加入假想的 NADH 转运蛋白。先做预测，再运行模型。</p>
+<div class="choices" id="predictions"></div></section>
+<section class="right"><div class="kicker">对照实验　·　课堂版 v1.8.0</div><div id="predictResult" aria-live="polite"></div></section>
+</div>
+<div class="panel" id="court" hidden>
+<section class="left"><div class="kicker">代谢法庭　·　模拟辩题</div>
+<h2>一步加速，全局就更快吗？</h2>
+<p>设计组提出“提高某一步的酶活性，整条通路的通量就一定增加”。选择你的质询角度。</p>
+<div class="choices" id="angles"></div></section>
+<section class="right"><div class="kicker">换位答辩　·　从质询到修正</div><div id="challenge" aria-live="polite"></div></section>
+</div></div></section>
+<section id="evidence">
+<div class="kicker">以问识学　/　靶向练习</div>
+<h2>练习少了，学生能独立作答吗？</h2>
+<p>先试配一份题单，再看课程中学生的独立小测表现。</p>
+<div class="panel evidence"><section class="left">
+<h3>按关注方向选题 <small>模拟学情</small></h3>
+<label for="focus">选择一个学习难点</label>
+<select id="focus"><option>分不清电子分路和质子梯度</option><option>说不清糖酵解如何调控</option><option>难以联系脂肪酸氧化与能量收支</option></select>
+<div id="assignment" aria-live="polite"></div>
+<small>按课程 41 题索引演示配题。题号对应原题库，个案为模拟。</small>
+</section>
+<section class="right"><h3>无 AI 限时小测 <small>课程记录 · 50 人</small></h3>
+<table><thead><tr><th>练习选择</th><th>人数</th><th>均分 / 15</th></tr></thead>
+<tbody><tr><td>仅做指定题</td><td>16</td><td>13.50</td></tr><tr><td>指定题外加做部分</td><td>12</td><td>14.25</td></tr><tr><td>完成全部题目</td><td>22</td><td>13.45</td></tr></tbody></table>
+<p>仅做指定题组平均做 5.63 题，全做组做 41 题。两组小测均分接近，题量相差约 86%。</p>
+<details><summary>查看样本口径与解读边界</summary><p>104 人中，71 人同时提交练习和小测。练习提交比本人小测提交早超过 10 分钟的有 59 人，其中 50 人做齐指定题。小测要求无 AI 辅助，10 分钟完成 15 道新题。学生自主选择练习量，未记录实际用时。结果不能证明两种练习等效，也不能推断节省了多少时间。</p></details>
+</section></div>
+</section>
+</main>
+<footer><div class="wrap"><p>《生物化学》课程组　·　以问为酶，以智为媒</p><p>本页使用课程汇总与预设交互，未连接在线大模型。虚拟细胞为教学模型。</p><button class="textBtn" id="getBottom">获取专家指令 ↗</button></div></footer>
+<dialog id="agent" aria-labelledby="agentTitle"><form method="dialog"><button aria-label="关闭" class="close">×</button></form>
+<div class="kicker">WorkBuddy　/　教学协同专家</div><h2 id="agentTitle">使用「以问为酶」</h2>
+<p>复制下方指令，在 WorkBuddy 客户端打开「我的专家」，选择「创建专家」并粘贴。创建后试问“复盘一次从课后提问到课堂调整的过程”。</p>
+<textarea id="prompt" aria-label="专家创建指令" readonly></textarea>
+<div class="actions"><button id="copy" class="primary">复制完整指令</button><a href="expert.txt" download>下载 TXT ↓</a></div><p id="status" role="status">请先用模拟问题体验。真实学生材料须在本地脱敏并获准使用。</p>
+</dialog>
+<script src="app.js"></script></body></html>
