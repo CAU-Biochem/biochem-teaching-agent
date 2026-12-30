@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>以问为酶 · 教师工作台</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap bar"><a href="../index.html">← 课程首页</a><strong>以问为酶 <span>/ 教师工作台</span></strong><button id="help">使用说明</button></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>从学生的追问出发</h1><p>导入匿名提问，查看知识关联，决定下一堂课怎么讲。</p></div>
+<div class="actions"><button class="ghost" id="sample">运行示例</button><button id="upload">导入匿名数据</button><input type="file" hidden id="input" accept=".csv,.json" multiple></div></section>
+<div id="notice" role="status"></div>
+<div class="strip"><span id="src"></span><label>统计至 <select id="round"></select></label><label><input type="checkbox" id="one"> 仅本轮</label><button class="plain" id="save">保存进度</button></div>
+<section id="numbers"></section>
+<nav aria-label="教学工作流程"><button>学情诊断</button><button>代谢地图</button><button>逐问复核</button><button>靶向练习</button><button>备课与素材</button><button>导出结果</button></nav>
+<section id="display"></section>
+<footer>仅在当前浏览器计算 · 规则初评和教学建议均须教师复核 · 关闭前请保存进度</footer>
+</main>
+<dialog id="guide"><form method="dialog"><button aria-label="关闭" class="plain">关闭 ×</button></form>
+<h2>教师使用说明</h2>
+<h3>1　试用与导入</h3><p>示例为虚构的三轮提问，含模拟的引路标注。上传 UTF-8 CSV 或本工具的 JSON，可一次选多轮。每次导入替换当前工作区。必填列为轮次、匿名ID、提问原文。编号形如 Stu_001。每行一问，未标注的问号串会拆开，日期建议用 YYYY-MM-DD。</p>
+<button id="template">下载匿名 CSV 示例</button>
+<h3>2　本地处理原始作业</h3><p>原始 ZIP 留在教师电脑，用教师工具包内的 prepare.py 脚本脱敏，再人工复核匿名 CSV。不要上传身份表或原始作业。</p><a href="https://github.com/CAU-Biochem/biochem-teaching-agent/tree/main/teacher" target="_blank" rel="noopener noreferrer">获取本地工具与使用说明 ↗</a>
+<h3>3　复核后使用</h3><p>本页以关键词和问法进行规则初评。可在“导出结果”下载仅含问题和课程索引的标注任务，交给获准使用的 WorkBuddy 专家。把标注结果在“逐问复核”中合并，检查分级和关联，再保存。不要传递含个人信息的材料。页面不联网推送数据。</p>
+<p>统计以当前选定轮次为准，保存进度保留所有轮次。更换设备时重新导入进度文件。素材由教师手动选入。</p></dialog>
+<script src="data.js"></script><script src="engine.js"></script><script src="ui.js"></script></body></html>

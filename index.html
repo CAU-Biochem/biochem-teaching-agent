@@ -7,7 +7,7 @@
 </head><body>
 <header class="top">
 <nav class="wrap"><a href="./index.html" class="brand"><img src="expert.png" alt="" width="38" height="38">生物化学<span>教学协同专家</span></a>
-<a href="#evidence">教学证据</a><button id="get" class="get">获取专家指令 <span>↗</span></button></nav>
+<a class="teach" href="teacher/index.html">教师工作台</a><a class="evidenceLink" href="#evidence">教学证据</a><button id="get" class="get">获取专家指令 <span>↗</span></button></nav>
 <section class="hero wrap">
 <div class="picture"></div>
 <div class="heroText">
@@ -15,7 +15,7 @@
 <h1>以问为酶<span>，</span>以智为媒</h1>
 <p>“为什么不直接设计一个 NADH 跨膜蛋白？”</p>
 <p class="sub">带着学生的设想进入线粒体，看看改变运输方式会怎样影响细胞。</p>
-<div class="actions"><a class="primary" href="cell/index.html" target="_blank" rel="noopener">进入虚拟细胞 <span>↗</span></a><a class="subLink" href="#journey">看这堂课如何展开 <span>↓</span></a></div>
+<div class="actions"><a class="primary" href="cell/index.html" target="_blank" rel="noopener">进入虚拟细胞 <span>↗</span></a><a class="subLink" href="teacher/index.html">体验学情分析与地图 <span>→</span></a></div>
 </div>
 </section>
 </header>
@@ -67,10 +67,10 @@
 </section></div>
 </section>
 </main>
-<footer><div class="wrap"><p>《生物化学》课程组　·　以问为酶，以智为媒</p><p>本页使用课程汇总与预设交互，未连接在线大模型。虚拟细胞为教学模型。</p><button class="textBtn" id="getBottom">获取专家指令 ↗</button></div></footer>
+<footer><div class="wrap"><p>《生物化学》课程组　·　以问为酶，以智为媒</p><p>教师工作台在本机分析匿名数据，语义复核可借助 WorkBuddy。虚拟细胞为教学模型。</p><button class="textBtn" id="getBottom">获取专家指令 ↗</button></div></footer>
 <dialog id="agent" aria-labelledby="agentTitle"><form method="dialog"><button aria-label="关闭" class="close">×</button></form>
 <div class="kicker">WorkBuddy　/　教学协同专家</div><h2 id="agentTitle">使用「以问为酶」</h2>
-<p>复制下方指令，在 WorkBuddy 客户端打开「我的专家」，选择「创建专家」并粘贴。创建后试问“复盘一次从课后提问到课堂调整的过程”。</p>
+<p>下方指令用于对话与标注，完整批处理工具见教师工作台。复制指令，在 WorkBuddy 客户端打开「我的专家」，选择「创建专家」并粘贴。创建后试问“复盘一次从课后提问到课堂调整的过程”。</p>
 <textarea id="prompt" aria-label="专家创建指令" readonly></textarea>
 <div class="actions"><button id="copy" class="primary">复制完整指令</button><a href="expert.txt" download>下载 TXT ↓</a></div><p id="status" role="status">请先用模拟问题体验。真实学生材料须在本地脱敏并获准使用。</p>
 </dialog>
